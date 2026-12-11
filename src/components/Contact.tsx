@@ -1,4 +1,4 @@
-Contact.tsx"use client";
+"use client";
 import { FormEvent, useState } from "react";
 import { Check, Copy, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { profile } from "@/data/portfolio";
