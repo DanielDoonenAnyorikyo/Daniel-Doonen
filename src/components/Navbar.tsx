@@ -31,14 +31,14 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
         className={`glass flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 ${
-          scrolled ? "bg-[#060913]/100" : ""
+          scrolled ? "bg-[black]/100" : ""
         }`}
       >
         <a href="#top" className="font-display flex items-center gap-2 pl-1 text-sm font-semibold tracking-tight text-white">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 text-[11px] font-bold text-[#060913]">
-            DD
+            DDA
           </span>
-          <span className="hidden sm:inline">{profile.shortName}.dev</span>
+          <span className="hidden sm:inline">Dev.{profile.shortName}</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -72,7 +72,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="glass pop absolute top-16 w-[calc(100%-2rem)] max-w-5xl rounded-3xl bg-[#0b1120]/90 p-3 md:hidden">
+        <div className="glass pop absolute top-16 w-[calc(100%-2rem)] max-w-5xl rounded-3xl bg-[black]/90 p-3 md:hidden">
           {navLinks.map((l) => (
             <a
               key={l.id}
