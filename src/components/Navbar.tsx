@@ -31,7 +31,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav
         className={`glass flex w-full max-w-5xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 ${
-          scrolled ? "bg-[#060913]/70" : ""
+          scrolled ? "bg-[#060913]/100" : ""
         }`}
       >
         <a href="#top" className="font-display flex items-center gap-2 pl-1 text-sm font-semibold tracking-tight text-white">
