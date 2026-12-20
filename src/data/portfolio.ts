@@ -1,319 +1,278 @@
 export const profile = {
-  name: "Doonen Daniel Anyorikyo",
+  name: "Daniel Anyorikyo",
   shortName: "Daniel",
-  title: "Full-Stack Web Developer & Systems Architect",
+  title: "Full-Stack Web Developer | Founder, Neo-Tech",
   location: "Makurdi, Benue State, Nigeria",
   availability: "Available for Remote & Global Opportunities",
   email: "doonendanielanyorikyo@gmail.com",
   phone: "+234 814 506 9992",
   whatsapp: "https://wa.me/2348145069992",
-  scorler: "https://www.scorler.com",
-  roles: [
-    "Full-Stack Web Developer",
-    "Systems Architect",
-    "Multi-Tenant SaaS Builder",
-    "AI Automation Engineer",
-  ],
+  bookCall:
+    "https://wa.me/2348145069992?text=" +
+    encodeURIComponent("Hi Daniel, I'd like to book a call about a project."),
+  builds: ["websites", "web applications", "business platforms", "automation systems", "digital solutions"],
   summary:
-    "I take products from raw database schemas and system design to production deployment: scalable multi-tenant SaaS, real-time social apps, AI-integrated web solutions, and automated business workflows.",
+    "A Nigerian full-stack web developer with four years of experience. I build practical digital products that help businesses, organizations and individuals solve real problems.",
   bio: [
-    "I am a full-stack web developer and systems architect with 4+ years of hands-on experience building scalable multi-tenant SaaS platforms, real-time social applications, AI-integrated web solutions, and automated business workflows.",
-    "My engineering philosophy centers on execution speed, lean resource optimization, and clean, maintainable architecture.",
+    "I'm a full-stack web developer from Nigeria with four years of experience building websites, web applications, business platforms and automation systems.",
+    "I work with clients and teams to turn ideas into simple, reliable digital products. I'm also the founder of Neo-Tech, where I teach and mentor students.",
   ],
 };
 
 export const navLinks = [
   { id: "about", label: "About" },
-  { id: "stack", label: "Stack" },
+  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
+  { id: "process", label: "Process" },
   { id: "contact", label: "Contact" },
 ];
 
 export const stats = [
   { value: "4+", label: "Years Experience" },
-  { value: "Multi-Tenant", label: "SaaS Architecture" },
-  { value: "Full-Stack", label: "& AI Automation" },
+  { value: "6", label: "Featured Projects" },
+  { value: "Remote", label: "Open Worldwide" },
 ];
 
 export const aboutFacts = [
-  { k: "Focus", v: "Multi-tenant SaaS, real-time apps, AI workflows" },
-  { k: "Base", v: "Makurdi, Nigeria — working remotely worldwide" },
-  { k: "Approach", v: "Schema → architecture → production" },
-  { k: "Also", v: "UI/UX, brand design, technical mentoring" },
+  { k: "Based in", v: "Makurdi, Nigeria, working remotely worldwide" },
+  { k: "Focus", v: "Websites, web apps and business platforms" },
+  { k: "Also", v: "Brand design, automation and mentoring" },
 ];
+
+export const offers = [
+  { icon: "globe", title: "Websites", text: "Clean, fast websites that make your business look professional." },
+  { icon: "app", title: "Web Applications", text: "Custom apps with accounts, dashboards and payments." },
+  { icon: "building", title: "Business Platforms", text: "Online systems that help you run and grow your operations." },
+  { icon: "bot", title: "Automation & AI", text: "Booking, WhatsApp and workflow tools that save you time." },
+] as const;
 
 export type StackGroup = {
   title: string;
-  icon: "layout" | "server" | "cloud" | "bot" | "shield" | "palette" | "chart";
-  span: string;
+  icon: "layout" | "server" | "cloud" | "bot" | "wallet" | "palette";
   items: string[];
 };
 
 export const stackGroups: StackGroup[] = [
   {
-    title: "Frontend Engineering",
+    title: "Frontend Development",
     icon: "layout",
-    span: "md:col-span-4",
     items: [
-      "React", "Next.js (App Router)", "Astro", "TypeScript", "JavaScript (ES6+)",
-      "TanStack Router", "React Hooks", "Context API", "Tailwind CSS",
-      "Glassmorphic UI", "Bento Grids", "Chart.js", "CSS Animations",
+      "HTML", "CSS", "JavaScript", "TypeScript", "React.js", "Next.js", "Astro",
+      "TanStack Router", "React Hooks", "Context API", "Tailwind CSS", "Bootstrap",
+      "Glassmorphism UI", "Bento Grid Layouts", "CSS Animations", "Chart.js", "Responsive Web Design",
     ],
   },
   {
-    title: "Backend & Multi-Tenancy",
+    title: "Backend Development",
     icon: "server",
-    span: "md:col-span-2",
-    items: [
-      "Node.js", "Express.js", "Python", "Django", "django-tenants",
-      "django-unfold", "PostgreSQL", "MongoDB", "Supabase", "Neon",
-    ],
+    items: ["Node.js", "Express.js", "Python", "Django", "REST APIs", "PostgreSQL", "Neon Database", "Supabase"],
   },
   {
-    title: "Cloud & DevOps",
+    title: "Cloud, Hosting & Deployment",
     icon: "cloud",
-    span: "md:col-span-2",
-    items: ["Vercel", "Cloudflare (DNS, CDN, Security)", "Render", "Netlify"],
+    items: ["Vercel", "Netlify", "Cloudflare", "Render", "Supabase", "Neon"],
   },
   {
     title: "AI & Workflow Automation",
     icon: "bot",
-    span: "md:col-span-2",
-    items: ["Botpress", "Make.com", "Pabbly Connect", "n8n", "WhatsApp Business Cloud API"],
+    items: ["Make.com", "WhatsApp Business Cloud API", "API Integrations", "AI Workflow Automation", "Business Process Automation"],
   },
   {
-    title: "Security & Payments",
-    icon: "shield",
-    span: "md:col-span-2",
-    items: [
-      "Tenant schema isolation", "2FA (django-otp)", "Brute-force protection (django-axes)",
-      "RBAC", "Cloud Vision SafeSearch", "Paystack", "Flutterwave",
-    ],
+    title: "Payment Integration",
+    icon: "wallet",
+    items: ["Paystack", "Flutterwave", "Payment API Integration", "Wallet Systems", "Transaction Verification"],
   },
   {
-    title: "Design",
+    title: "Design & Creative Tools",
     icon: "palette",
-    span: "md:col-span-3",
-    items: ["Figma / Adobe XD → Code", "CorelDRAW", "Canva", "PixelLab"],
-  },
-  {
-    title: "Quantitative Modeling",
-    icon: "chart",
-    span: "md:col-span-3",
-    items: ["Alpha expression modeling", "Statistical factor optimization", "WorldQuant BRAIN"],
+    items: ["Figma", "Adobe Photoshop", "PixelLab", "Canva", "CorelDRAW"],
   },
 ];
 
 export const marqueeItems = [
   "Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "Django",
-  "PostgreSQL", "MongoDB", "Supabase", "Neon", "Vercel", "Cloudflare", "Botpress",
-  "n8n", "Make.com", "Paystack", "Flutterwave", "Astro", "Chart.js",
+  "PostgreSQL", "Supabase", "Neon", "Vercel", "Cloudflare", "Make.com",
+  "Paystack", "Flutterwave", "Astro", "Figma", "WhatsApp API",
 ];
 
 export type Role = {
   title: string;
   company: string;
-  period: string;
+  period?: string;
+  link?: { label: string; href: string };
+  intro?: string;
   points: string[];
+  featured?: { name: string; text: string; href: string };
 };
 
 export const experience: Role[] = [
   {
-    title: "Lead Full-Stack Developer",
+    title: "Full-Stack Developer | Cybersecurity Officer | Auditor",
     company: "AfriSocial",
     period: "2026 – Present",
+    link: { label: "afrisocial.com.ng", href: "https://afrisocial.com.ng" },
     points: [
-      "Engineered core frontend modules using React, TypeScript, and TanStack Router alongside a Node.js, Express, and MongoDB backend.",
-      "Built real-time social parsing features including @mention and #hashtag autocompletion, auto-linkification, and short-video feeds (Vybze).",
-      "Architected an admin content moderation dashboard with soft-deletes, user suspensions, appeal workflows, and automated SafeSearch filtering.",
-      "Integrated Paystack and Flutterwave APIs for secure wallet verification and financial transactions.",
+      "Built and maintained features of the web app using React, Next.js, TypeScript and Node.js.",
+      "Helped build a real-time social platform, including user interactions, mentions and notifications.",
+      "Contributed to the admin and moderation tools.",
+      "Added Paystack and Flutterwave payments, secure verification and wallet features.",
     ],
   },
   {
-    title: "Founder & Principal Systems Engineer",
+    title: "Founder & Principal System Engineer",
     company: "Neo-Tech",
     period: "2022 – Present",
     points: [
-      "Spearheaded end-to-end full-stack development, UI/UX engineering, and workflow automation for commercial and institutional clients.",
-      "Designed and deployed multi-tenant SaaS platforms, custom client portals, and AI-powered customer service chatbots.",
-      "Managed cloud infrastructure, custom domain DNS architectures (Cloudflare/Vercel), and ongoing performance optimization.",
+      "Founded and lead Neo-Tech.",
+      "Design and build digital products and software solutions.",
+      "Build and manage multiple online software platforms.",
+      "Oversee the technical planning and development of each product.",
+      "Manage cloud hosting and deployments.",
+      "Lead product development and day-to-day technical operations.",
     ],
+    featured: {
+      name: "Featured Product: Scorler",
+      text: "Neo-Tech's flagship product. It connects students with opportunities, showcases their skills and helps them build their professional presence.",
+      href: "https://scorler.com",
+    },
   },
   {
-    title: "Technical & Systems Co-Founder",
+    title: "Technical & Systems Lead / Co-Founder",
     company: "Ehi Cleaning Services",
     period: "2026 – Present",
     points: [
-      "Built the digital operations infrastructure, automated customer booking pipelines, and WhatsApp notification workflows.",
-      "Designed the complete visual brand identity, service pricing architecture, and conversion-focused marketing collateral.",
+      "Built the company's digital systems.",
+      "Developed the company website.",
+      "Created a WhatsApp-based booking system.",
+      "Designed the company's visual brand identity.",
+      "Developed service pricing and digital business solutions.",
     ],
   },
   {
-    title: "Quantitative Research Consultant (Alpha Modeling)",
-    company: "WorldQuant BRAIN",
-    period: "2026 – Present",
+    title: "Web Developer",
+    company: "Royals Nigeria",
+    period: "Ongoing",
+    intro: "A delivery and logistics organization.",
     points: [
-      "Researched, backtested, and optimized mathematical alpha expressions on the WorldQuant BRAIN simulation platform, competing on the Nigeria Challenge leaderboard.",
-    ],
-  },
-  {
-    title: "Technical Instructor & Mentor",
-    company: "Neo-Tech Education",
-    period: "2025 – Present",
-    points: [
-      "Trained cohorts of students in mobile-first web development (HTML, CSS, JavaScript), UI/graphic design, and Web3 fundamentals.",
-      "Authored structured, project-based technical handbooks and curriculum modules for beginner developers.",
+      "Working on a delivery management platform.",
+      "Building digital tools to support delivery operations.",
+      "Helping grow the organization's online presence.",
     ],
   },
   {
     title: "Digital Compliance & Technical Operations Specialist",
-    company: "Corporate Entities",
+    company: "PenCom",
     period: "2025 – 2026",
     points: [
-      "Managed digital documentation systems and regulatory compliance filings (PenCom PCC, ITF, NSITF, TCC, BPP).",
-      "Performed deep-level disk diagnostics, partition recovery (DMDE), and performance optimization across Windows and Linux.",
+      "Prepared and managed official documents and compliance filings (pension, tax, training fund, insurance fund and procurement) so organizations stayed compliant and up to date.",
+      "Diagnosed and fixed computer disk problems, recovered lost files and improved performance on Windows and Linux computers.",
     ],
   },
-];
-
-export type Category = "SaaS & Multi-Tenant" | "Full-Stack Apps" | "AI & Automation" | "Frontend/UI";
-export const categories: ("All" | Category)[] = [
-  "All", "SaaS & Multi-Tenant", "Full-Stack Apps", "AI & Automation", "Frontend/UI",
+  {
+    title: "Technical Instructor & Mentor",
+    company: "Neo-Tech",
+    period: "2025 – Present",
+    points: [
+      "Trained groups of students in mobile-first web development.",
+      "Provided practical graphic design training.",
+      "Guided students through hands-on technology projects.",
+      "Wrote structured, project-based learning handbooks.",
+      "Helped students build practical digital skills.",
+    ],
+  },
 ];
 
 export type Project = {
   id: string;
   name: string;
-  tagline: string;
-  role: string;
-  categories: Category[];
-  stack: string[];
+  category: string;
+  icon: "grad" | "social" | "shield" | "truck" | "heart" | "care";
   description: string;
-  highlights: string[];
+  stack: string[];
   badge?: string;
   link?: string;
-  accent: string; // tailwind gradient classes
+  image?: string; // optional screenshot, e.g. "/projects/scorler.png" (file goes in /public/projects)
+  accent: string;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
     id: "scorler",
     name: "Scorler",
-    tagline: "Student portfolio & peer-discovery network",
-    role: "Creator & Full-Stack Engineer",
-    categories: ["Full-Stack Apps"],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vercel", "Cloudflare"],
+    category: "Education Technology / Student Platform",
+    icon: "grad",
     description:
-      "A student portfolio, skill-showcase, and peer-discovery network enabling higher-institution students across Africa to publish search-indexed portfolios with peer endorsements and campus-level discovery.",
-    highlights: [
-      "Public, search-indexed portfolio pages at scorler.com/portfolio/username",
-      "Peer endorsements and campus-level discovery",
-      "Supabase backend with Vercel hosting and Cloudflare at the edge",
-    ],
+      "A student-focused platform that helps students showcase their skills, build portfolios, connect with other students and discover opportunities.",
+    stack: ["Next.js", "React", "Node.js", "TypeScript", "Tailwind CSS", "Neon"],
     badge: "Live",
-    link: "https://www.scorler.com",
-    accent: "from-cyan-400/30 to-indigo-500/20",
+    link: "https://scorler.com",
+    accent: "from-indigo-200 via-sky-100 to-cyan-200",
+    featured: true,
   },
   {
     id: "afrisocial",
-    name: "AfriSocial Platform",
-    tagline: "Social networking & short-video platform",
-    role: "Lead Full-Stack Developer",
-    categories: ["Full-Stack Apps"],
-    stack: ["React", "TypeScript", "TanStack Router", "Node.js", "Express", "MongoDB", "Google Cloud Vision", "Paystack", "Flutterwave"],
+    name: "AfriSocial",
+    category: "Social Networking Platform",
+    icon: "social",
     description:
-      "A full-featured social networking and short-video platform built for high engagement and trust, with dynamic text entity parsing, video feeds, automated AI content safety checks, admin moderation tools, and verified payment wallets.",
-    highlights: [
-      "@mention and #hashtag parsing with autocompletion and auto-linkification",
-      "Vybze short-video feed",
-      "SafeSearch moderation, soft-deletes, suspensions, and appeal workflows",
-      "Verified wallets via Paystack and Flutterwave",
-    ],
-    badge: "Production",
-    accent: "from-indigo-400/30 to-fuchsia-500/20",
+      "A social networking platform with real-time interactions, user engagement, notifications and administration features. I contributed full-stack development, platform features, payment integrations and security work.",
+    stack: ["React", "TypeScript", "Node.js", "Paystack", "Flutterwave"],
+    badge: "Live",
+    link: "https://afrisocial.com.ng",
+    accent: "from-fuchsia-200 via-pink-100 to-indigo-200",
   },
   {
     id: "legacy-secure",
-    name: "Project Legacy Secure",
-    tagline: "Neo-Vault HQ: multi-tenant digital vault",
-    role: "Systems Architect & Backend Engineer",
-    categories: ["SaaS & Multi-Tenant"],
-    stack: ["Python", "Django", "django-tenants", "django-unfold", "django-otp", "django-axes", "PostgreSQL"],
-    description:
-      "An enterprise-grade, multi-tenant security and digital vault platform with strict tenant isolation, hardware/app-based two-factor authentication, brute-force mitigation, and an audited codebase of 54,000+ lines of Python.",
-    highlights: [
-      "Schema-level tenant isolation with django-tenants",
-      "Hardware/app-based 2FA via django-otp",
-      "Brute-force mitigation via django-axes",
-      "54,000+ lines of audited Python",
-    ],
-    badge: "54k+ LOC",
-    accent: "from-emerald-400/25 to-cyan-500/20",
+    name: "Legacy Secure",
+    category: "Security / Multi-Tenant Software",
+    icon: "shield",
+    description: "A Django-based system built to support secure operations for organizations. An ongoing project.",
+    stack: ["Python", "Django", "PostgreSQL"],
+    badge: "Ongoing",
+    accent: "from-emerald-200 via-teal-100 to-cyan-200",
   },
   {
     id: "royals",
-    name: "Royals",
-    tagline: "Multi-vendor e-commerce & dispatch ecosystem",
-    role: "Full-Stack Architect",
-    categories: ["SaaS & Multi-Tenant", "Full-Stack Apps"],
+    name: "Royals Nigeria",
+    category: "Delivery & Logistics Platform",
+    icon: "truck",
+    description:
+      "A digital platform being developed to support delivery operations, order management and logistics processes.",
     stack: ["Next.js", "PostgreSQL", "Neon", "Supabase", "Tailwind CSS", "Wildcard Subdomains"],
-    description:
-      "A multi-vendor marketplace and logistics platform supporting isolated vendor storefronts via dynamic subdomains, real-time dispatch rider tracking, and segmented verticals for groceries, pharmaceuticals, and restaurants.",
-    highlights: [
-      "Isolated vendor storefronts via wildcard subdomains",
-      "Real-time dispatch rider tracking",
-      "Segmented verticals: groceries, pharmaceuticals, restaurants",
-    ],
-    accent: "from-amber-400/25 to-rose-500/20",
+    badge: "In development",
+    accent: "from-amber-200 via-orange-100 to-rose-200",
   },
   {
-    id: "result-checker",
-    name: "Secondary School Result Checker",
-    tagline: "Multi-tenant results SaaS for Nigerian schools",
-    role: "Full-Stack Developer",
-    categories: ["SaaS & Multi-Tenant"],
-    stack: ["React", "Node.js", "PostgreSQL", "ExcelJS"],
-    description:
-      "A multi-tenant SaaS portal allowing schools to bulk-upload student academic records via Excel spreadsheets, generate encrypted scratch-card PINs and serial numbers, and deliver instant result verification.",
-    highlights: [
-      "Bulk Excel upload of academic records with ExcelJS",
-      "Encrypted scratch-card PIN and serial generation",
-      "Instant student result verification",
-    ],
-    accent: "from-sky-400/25 to-violet-500/20",
-  },
-  {
-    id: "safer-home",
-    name: "Safer Home Therapy",
-    tagline: "Healthcare website with AI booking agent",
-    role: "Full-Stack Web Developer & AI Automation Engineer",
-    categories: ["AI & Automation", "Full-Stack Apps"],
-    stack: ["Next.js", "React", "Tailwind CSS", "Botpress AI", "EmailJS/SMTP"],
+    id: "safi-home",
+    name: "Safi Home Therapy Limited",
+    category: "Healthcare Website / AI Automation",
+    icon: "heart",
     description:
       "A responsive healthcare therapy website integrated with a custom-trained Botpress AI assistant that handles patient inquiries, schedules appointments automatically, and triggers instant email notifications.",
-    highlights: [
-      "Custom-trained Botpress assistant for patient inquiries",
-      "Automated appointment scheduling",
-      "Instant email notifications via EmailJS/SMTP",
-    ],
+    stack: ["Next.js", "React", "Tailwind CSS", "Botpress AI", "EmailJS/SMTP"],
     badge: "AI Agent",
-    accent: "from-teal-400/25 to-blue-500/20",
+    accent: "from-teal-200 via-cyan-100 to-sky-200",
   },
   {
-    id: "clinical-dashboard",
-    name: "Clinical Patient Analytics Dashboard",
-    tagline: "Coalition Technologies assessment",
-    role: "Frontend Engineer",
-    categories: ["Frontend/UI"],
-    stack: ["HTML5", "CSS3", "Vanilla JavaScript", "Chart.js", "REST APIs"],
+    id: "legacy-care",
+    name: "Legacy Care Spectrum Foundation",
+    category: "Healthcare Website / AI Automation",
+    icon: "care",
     description:
-      "A pixel-accurate conversion of an Adobe XD medical interface into a responsive, data-driven single-page dashboard integrating live Patient Data REST APIs and interactive Chart.js diagnostic visualizations.",
-    highlights: [
-      "Adobe XD to code, pixel-accurate",
-      "Live Patient Data REST API integration",
-      "Interactive Chart.js diagnostic charts",
-    ],
-    accent: "from-pink-400/25 to-indigo-500/20",
+      "A healthcare-focused website with an AI-powered booking agent that helps visitors connect with the organization and book services.",
+    stack: ["Next.js", "React", "Tailwind CSS", "Botpress AI", "EmailJS/SMTP"],
+    badge: "AI Booking",
+    accent: "from-violet-200 via-indigo-100 to-sky-200",
   },
 ];
+
+export const processSteps = [
+  { icon: "idea", title: "Understand", text: "We talk about your problem and what you want to achieve." },
+  { icon: "design", title: "Design", text: "I plan the solution and show you how it will look and work." },
+  { icon: "build", title: "Build", text: "I develop it step by step, with updates along the way." },
+  { icon: "connect", title: "Connect", text: "I add payments, WhatsApp, email and other tools you need." },
+  { icon: "launch", title: "Launch", text: "I put it online and make sure everything runs smoothly." },
+  { icon: "support", title: "Maintain", text: "I keep it updated, secure and improving after launch." },
+] as const;
