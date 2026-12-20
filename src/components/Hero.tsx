@@ -43,7 +43,7 @@ export default function Hero() {
             <h1 className="font-display mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-6xl">
               Hi, I&apos;m{" "}
               <span className="bg-gradient-to-r from-indigo-600 via-violet-500 to-cyan-500 bg-clip-text text-transparent">
-                Daniel Anyorikyo
+                Doonen Daniel Anyorikyo
               </span>
             </h1>
             <p className="font-display mt-3 text-lg font-semibold text-slate-700 sm:text-2xl">{profile.title}</p>
