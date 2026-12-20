@@ -1,5 +1,5 @@
 export const profile = {
-  name: "Daniel Anyorikyo",
+  name: "Doonen Daniel Anyorikyo",
   shortName: "Daniel",
   title: "Full-Stack Web Developer | Founder, Neo-Tech",
   location: "Makurdi, Benue State, Nigeria",
@@ -141,6 +141,7 @@ export const experience: Role[] = [
     title: "Technical & Systems Lead / Co-Founder",
     company: "Ehi Cleaning Services",
     period: "2026 – Present",
+    link: { label: "ehicleaningservices.netlify.app", href: "https://ehicleaningservices.netlify.app/" },
     points: [
       "Built the company's digital systems.",
       "Developed the company website.",
@@ -153,6 +154,7 @@ export const experience: Role[] = [
     title: "Web Developer",
     company: "Royals Nigeria",
     period: "Ongoing",
+    link: { label: "royalsng.com", href: "https://royalsng.com" },
     intro: "A delivery and logistics organization.",
     points: [
       "Working on a delivery management platform.",
@@ -163,10 +165,9 @@ export const experience: Role[] = [
   {
     title: "Digital Compliance & Technical Operations Specialist",
     company: "PenCom",
-    period: "2025 – 2026",
+    period: "2025 – present",
     points: [
       "Prepared and managed official documents and compliance filings (pension, tax, training fund, insurance fund and procurement) so organizations stayed compliant and up to date.",
-      "Diagnosed and fixed computer disk problems, recovered lost files and improved performance on Windows and Linux computers.",
     ],
   },
   {
@@ -179,6 +180,8 @@ export const experience: Role[] = [
       "Guided students through hands-on technology projects.",
       "Wrote structured, project-based learning handbooks.",
       "Helped students build practical digital skills.",
+      "Diagnosed and fixed computer disk problems, recovered lost files and improved performance on Windows and Linux computers.",
+      
     ],
   },
 ];
@@ -201,7 +204,7 @@ export const projects: Project[] = [
   {
     id: "scorler",
     name: "Scorler",
-    category: "Education Technology / Student Platform",
+    category: "Student Portfolio and Networking Platform",
     icon: "grad",
     description:
       "A student-focused platform that helps students showcase their skills, build portfolios, connect with other students and discover opportunities.",
@@ -226,7 +229,7 @@ export const projects: Project[] = [
   {
     id: "legacy-secure",
     name: "Legacy Secure",
-    category: "Security / Multi-Tenant Software",
+    category: "Multi-Tenant Online Archive System Software",
     icon: "shield",
     description: "A Django-based system built to support secure operations for organizations. An ongoing project.",
     stack: ["Python", "Django", "PostgreSQL"],
@@ -242,6 +245,7 @@ export const projects: Project[] = [
       "A digital platform being developed to support delivery operations, order management and logistics processes.",
     stack: ["Next.js", "PostgreSQL", "Neon", "Supabase", "Tailwind CSS", "Wildcard Subdomains"],
     badge: "In development",
+    link: "https://rotalsng.com",
     accent: "from-amber-200 via-orange-100 to-rose-200",
   },
   {
@@ -253,6 +257,7 @@ export const projects: Project[] = [
       "A responsive healthcare therapy website integrated with a custom-trained Botpress AI assistant that handles patient inquiries, schedules appointments automatically, and triggers instant email notifications.",
     stack: ["Next.js", "React", "Tailwind CSS", "Botpress AI", "EmailJS/SMTP"],
     badge: "AI Agent",
+    link: "saferhometherapyltd.com",
     accent: "from-teal-200 via-cyan-100 to-sky-200",
   },
   {
@@ -264,6 +269,7 @@ export const projects: Project[] = [
       "A healthcare-focused website with an AI-powered booking agent that helps visitors connect with the organization and book services.",
     stack: ["Next.js", "React", "Tailwind CSS", "Botpress AI", "EmailJS/SMTP"],
     badge: "AI Booking",
+    link: "legacycsf.org",
     accent: "from-violet-200 via-indigo-100 to-sky-200",
   },
 ];
