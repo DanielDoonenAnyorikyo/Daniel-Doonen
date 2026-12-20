@@ -6,13 +6,13 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "Daniel Anyorikyo | Full-Stack Web Developer | Founder, Neo-Tech",
+  title: "Doonen Daniel Anyorikyo | Full-Stack Web Developer | Founder, Neo-Tech",
   description:
     "Nigerian full-stack web developer with four years of experience building websites, web applications, business platforms and automation systems. Book a call to start your project.",
   keywords: ["Full-Stack Developer", "Web Developer", "Next.js", "React", "Neo-Tech", "Nigeria", "Hire a developer"],
-  authors: [{ name: "Daniel Anyorikyo" }],
+  authors: [{ name: "Doonen Daniel Anyorikyo" }],
   openGraph: {
-    title: "Daniel Anyorikyo | Full-Stack Web Developer | Founder, Neo-Tech",
+    title: "Doonen Daniel Anyorikyo | Full-Stack Web Developer | Founder, Neo-Tech",
     description: "Websites, web applications, business platforms and automation systems that solve real problems.",
     type: "website",
   },
