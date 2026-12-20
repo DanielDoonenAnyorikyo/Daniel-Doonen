@@ -53,9 +53,9 @@ export default function Navbar() {
       >
         <a href="#top" className="font-display flex items-center gap-2 pl-1 text-sm font-semibold tracking-tight text-slate-900">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 to-cyan-400 text-[11px] font-bold text-white">
-            DA
+            DDA
           </span>
-          <span className="hidden sm:inline">Daniel Anyorikyo</span>
+          <span className="hidden sm:inline">Doonen Daniel Anyorikyo</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
