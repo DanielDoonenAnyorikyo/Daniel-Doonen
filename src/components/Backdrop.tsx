@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-/** Ambient mesh, grid, film grain, cursor glow, and scroll progress bar. */
+/** Soft ambient background, cursor glow (desktop only), and scroll progress bar. */
 export default function Backdrop() {
   const glow = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
@@ -29,15 +29,14 @@ export default function Backdrop() {
     <>
       <div className="mesh" />
       <div className="grid-bg" />
-      <div className="noise" />
       <div
         ref={glow}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-0 hidden h-[500px] w-[500px] rounded-full bg-cyan-400/[0.07] blur-[110px] transition-transform duration-300 ease-out md:block"
+        className="pointer-events-none fixed left-0 top-0 z-0 hidden h-[500px] w-[500px] rounded-full bg-indigo-400/[0.10] blur-[110px] transition-transform duration-300 ease-out md:block"
       />
-      <div className="fixed left-0 top-0 z-[70] h-[2px] w-full bg-transparent">
+      <div className="fixed left-0 top-0 z-[70] h-[3px] w-full bg-transparent">
         <div
-          className="h-full bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300"
+          className="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"
           style={{ width: `${progress}%` }}
         />
       </div>

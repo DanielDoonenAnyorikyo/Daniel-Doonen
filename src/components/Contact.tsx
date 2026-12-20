@@ -1,136 +1,119 @@
 "use client";
 import { FormEvent, useState } from "react";
-import { Check, Copy, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { CalendarCheck, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { profile } from "@/data/portfolio";
 import Reveal from "./Reveal";
 import GlassCard from "./GlassCard";
 import { SectionHead } from "./About";
 
 export default function Contact() {
-  const [copied, setCopied] = useState(false);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
-    }
-  };
-
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${form.name}`);
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`);
+    const subject = encodeURIComponent(`Project inquiry from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\n${form.name} (${form.email})`);
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     setSent(true);
     setTimeout(() => setSent(false), 4000);
   };
 
   const input =
-    "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-cyan-300/50 focus:bg-white/[0.06]";
+    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100";
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-24">
-      <SectionHead eyebrow="05 · contact" title="Let's build something solid." sub={profile.availability + "."} />
+    <section id="contact" className="scroll-mt-20 bg-gradient-to-b from-indigo-50/70 to-cyan-50/70">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:py-24">
+        <SectionHead eyebrow="Contact" title="Let's work together" sub="Have a project in mind? Book a call or send me a message." />
 
-      <div className="mt-10 grid gap-5 lg:grid-cols-5">
-        <Reveal className="lg:col-span-2">
-          <GlassCard className="h-full space-y-3 p-6">
-            <button
-              onClick={copyEmail}
-              className="group flex w-full items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-cyan-300/40"
-            >
-              <span className="min-w-0">
-                <span className="font-tech block text-[11px] text-slate-500">Email · click to copy</span>
-                <span className="block truncate text-sm text-white">{profile.email}</span>
-              </span>
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-cyan-300/10 text-cyan-300">
-                {copied ? <Check size={16} /> : <Copy size={16} />}
-              </span>
-            </button>
+        <div className="mt-10 grid gap-5 lg:grid-cols-5">
+          <Reveal className="lg:col-span-2">
+            <div className="flex h-full flex-col gap-3 rounded-2xl bg-gradient-to-br from-indigo-600 to-cyan-500 p-6 text-white shadow-xl shadow-indigo-500/20">
+              <p className="font-display text-xl font-semibold">Book a call</p>
+              <p className="text-sm text-indigo-50">Tell me about your project. I reply quickly on WhatsApp.</p>
 
-            <a
-              href={profile.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.06] p-4 transition hover:border-emerald-400/50"
-            >
-              <span>
-                <span className="font-tech block text-[11px] text-emerald-300/70">WhatsApp</span>
-                <span className="block text-sm text-white">{profile.phone}</span>
-              </span>
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-400/15 text-emerald-300">
-                <MessageCircle size={16} />
-              </span>
-            </a>
-
-            <a
-              href={`tel:${profile.phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-slate-300 transition hover:border-white/25"
-            >
-              <Phone size={16} className="text-slate-400" /> Call directly
-            </a>
-
-            <div className="flex items-center gap-3 p-2 text-sm text-slate-400">
-              <MapPin size={16} className="text-slate-500" /> {profile.location}
-            </div>
-
-            <a
-              href={profile.scorler}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-tech block pt-2 text-xs text-cyan-300 hover:underline"
-            >
-              scorler.com ↗
-            </a>
-          </GlassCard>
-        </Reveal>
-
-        <Reveal delay={120} className="lg:col-span-3">
-          <GlassCard className="h-full p-6 sm:p-8">
-            <form onSubmit={submit} className="space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input
-                  required
-                  className={input}
-                  placeholder="Your name"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                />
-                <input
-                  required
-                  type="email"
-                  className={input}
-                  placeholder="Email address"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                />
-              </div>
-              <textarea
-                required
-                rows={6}
-                className={`${input} resize-none`}
-                placeholder="Tell me about your project..."
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-              />
-              <button
-                type="submit"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 px-6 py-3 text-sm font-semibold text-[#060913] transition hover:scale-[1.03]"
+              <a
+                href={profile.bookCall}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-base font-semibold text-indigo-700 shadow-md transition hover:scale-[1.02]"
               >
-                {sent ? "Opening your mail app…" : "Send Message"}
-                <Send size={15} className="transition group-hover:translate-x-1" />
-              </button>
-              <p className="font-tech text-[11px] text-slate-500">
-                Opens your email client with the message pre-filled, no data is stored.
+                <CalendarCheck size={18} /> Book a Call on WhatsApp
+              </a>
+
+              <a
+                href={`mailto:${profile.email}`}
+                className="flex items-center gap-3 rounded-xl bg-white/15 px-4 py-3.5 text-sm font-medium text-white transition hover:bg-white/25"
+              >
+                <Mail size={18} className="shrink-0" />
+                <span className="min-w-0 break-all">{profile.email}</span>
+              </a>
+
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={profile.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-white/15 px-3 py-3.5 text-sm font-medium text-white transition hover:bg-white/25"
+                >
+                  <MessageCircle size={17} /> WhatsApp
+                </a>
+                <a
+                  href={`tel:${profile.phone.replace(/\s/g, "")}`}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-white/15 px-3 py-3.5 text-sm font-medium text-white transition hover:bg-white/25"
+                >
+                  <Phone size={17} /> Call
+                </a>
+              </div>
+
+              <p className="mt-auto flex items-center gap-2 pt-2 text-sm text-indigo-50">
+                <MapPin size={16} className="shrink-0" /> {profile.location}
               </p>
-            </form>
-          </GlassCard>
-        </Reveal>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120} className="lg:col-span-3">
+            <GlassCard className="h-full p-5 sm:p-8">
+              <form onSubmit={submit} className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <input
+                    required
+                    className={input}
+                    placeholder="Your name"
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  />
+                  <input
+                    required
+                    type="email"
+                    className={input}
+                    placeholder="Email address"
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  />
+                </div>
+                <textarea
+                  required
+                  rows={6}
+                  className={`${input} resize-none`}
+                  placeholder="Tell me about your project..."
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                />
+                <button
+                  type="submit"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-cyan-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:scale-[1.02] sm:w-auto"
+                >
+                  {sent ? "Opening your mail app…" : "Send Message"}
+                  <Send size={15} className="transition group-hover:translate-x-1" />
+                </button>
+              </form>
+            </GlassCard>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
